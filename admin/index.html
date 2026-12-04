@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – Cho Đi Có Chiến Lược</title>
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Be+Vietnam+Pro:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#023830;--green-2:#0A4A40;--lime:#C8DE31;--cream:#F2EDE3;--cream-2:#E8E0D0;--coral:#DF8570}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Be Vietnam Pro',sans-serif;background:var(--cream);color:var(--green);min-height:100vh}
+  .px{box-shadow:0 -4px 0 0 var(--green),0 4px 0 0 var(--green),-4px 0 0 0 var(--green),4px 0 0 0 var(--green),8px 8px 0 0 rgba(2,56,48,.2)}
+  header{background:var(--green);color:var(--cream);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  header b{font-family:'Playfair Display',serif;font-size:20px;font-weight:500}
+  header b span{color:var(--lime);font-style:italic}
+  .pxf{font-family:'Press Start 2P',monospace}
+  .wrap{max-width:780px;margin:0 auto;padding:32px 16px 80px}
+  .btn{font-family:inherit;font-weight:800;font-size:15px;border:0;cursor:pointer;padding:14px 22px;background:var(--lime);color:var(--green);border-radius:4px;box-shadow:0 4px 0 #9DB01F;text-decoration:none;display:inline-block}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9DB01F}
+  .btn.ghost{background:transparent;color:var(--cream);box-shadow:none;border:1.5px solid rgba(242,237,227,.4);padding:9px 14px;font-size:13px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  /* login */
+  #login{max-width:420px;margin:12vh auto 0;background:#fff;padding:36px 30px;text-align:center}
+  #login h1{font-family:'Playfair Display',serif;font-weight:500;font-size:30px;margin:14px 0 6px}
+  #login p{opacity:.7;font-size:14px;margin-bottom:22px}
+  input,textarea{width:100%;font-family:inherit;font-size:16px;color:var(--green);padding:13px 15px;border:2px solid var(--cream-2);background:#FBF8F1;border-radius:0;outline:none}
+  input:focus,textarea:focus{border-color:var(--green);background:#fff}
+  #pass{text-align:center;letter-spacing:.4em;font-size:22px;margin-bottom:16px}
+  .err{color:#C0392B;font-weight:700;font-size:14px;min-height:20px;margin-top:12px}
+  /* editor */
+  #editor{display:none}
+  .card{background:#fff;padding:26px 24px;margin-bottom:28px}
+  .card h2{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;margin-bottom:18px}
+  .card h2 .pxf{font-size:9px;background:var(--green);color:var(--lime);padding:6px 7px}
+  label{display:block;font-weight:700;font-size:13px;margin:16px 0 7px}
+  label:first-of-type{margin-top:0}
+  .hint{font-weight:500;opacity:.55;font-size:12px;margin-left:4px}
+  .note{font-size:12.5px;line-height:1.6;opacity:.7;margin-top:8px;font-weight:500}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  textarea{min-height:96px;resize:vertical;line-height:1.5}
+  .bar{position:sticky;bottom:0;background:var(--green);padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .status{color:var(--cream);font-size:14px;font-weight:600}
+  .status.ok{color:var(--lime)}.status.bad{color:#FFB4A6}
+  @media (max-width:560px){.row{grid-template-columns:1fr}header b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Cho Đi <span>Có Chiến Lược</span> · Admin</b>
+  <div style="display:flex;gap:8px">
+    <a class="btn ghost" href="../" target="_blank" rel="noopener">Xem trang ↗</a>
+    <button class="btn ghost" id="logout" style="display:none">Đăng xuất</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ĐĂNG NHẬP -->
+  <form id="login" class="px" autocomplete="off">
+    <span class="pxf" style="font-size:10px;background:var(--green);color:var(--lime);padding:7px 9px">ADMIN LOGIN</span>
+    <h1>Khu vực quản trị</h1>
+    <p>Nhập mật khẩu để chỉnh nội dung trang.</p>
+    <input id="pass" type="password" inputmode="numeric" placeholder="••••••" required>
+    <button class="btn" type="submit" style="width:100%">▶ Đăng nhập</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+
+  <!-- CHỈNH NỘI DUNG -->
+  <form id="editor" autocomplete="off">
+    <div class="card px">
+      <h2><span class="pxf">01</span> TÊN KHÓA HỌC & TAGLINE</h2>
+      <div class="row">
+        <div><label>Tên – phần 1 <span class="hint">(chữ thường)</span></label><input name="title_1"></div>
+        <div><label>Tên – phần 2 <span class="hint">(chữ nghiêng xanh)</span></label><input name="title_2"></div>
+      </div>
+      <label>Tên khóa học đầy đủ <span class="hint">(dùng ở vé, form, footer…)</span></label><input name="course_name">
+      <div class="row">
+        <div><label>Tagline – phần 1</label><input name="tagline_1"></div>
+        <div><label>Tagline – phần nổi bật <span class="hint">(ô xanh chanh)</span></label><input name="tagline_2"></div>
+      </div>
+    </div>
+
+    <div class="card px">
+      <h2><span class="pxf">02</span> PHẦN ĐẦU TRANG</h2>
+      <label>Đoạn giới thiệu</label><textarea name="hero_desc"></textarea>
+    </div>
+
+    <div class="card px">
+      <h2><span class="pxf">03</span> HỌC PHÍ & EARLY BIRD</h2>
+      <div class="row">
+        <div><label>Giá Early Bird <span class="hint">(VD: 2.460.000)</span></label><input name="price_eb"></div>
+        <div><label>Giá chuẩn <span class="hint">(VD: 2.860.000)</span></label><input name="price_std"></div>
+      </div>
+      <div class="row">
+        <div><label>Nhãn tiết kiệm</label><input name="saving"></div>
+        <div></div>
+      </div>
+      <label>Early Bird kết thúc lúc <span class="hint">(giờ Việt Nam)</span></label><input name="eb_deadline" type="datetime-local"><p class="note">Trang tự cập nhật theo ngày giờ này: đồng hồ đếm ngược, dòng “Áp dụng đến hết ngày…”, và khi hết hạn sẽ tự chuyển sang giá chuẩn (vé Early Bird hiện “ĐÃ KẾT THÚC”, form và hóa đơn đổi sang giá chuẩn). Muốn mở lại Early Bird, chỉ cần chọn ngày mới.</p>
+    </div>
+
+    <div class="card px">
+      <h2><span class="pxf">04</span> HÀNH TRÌNH & ĐĂNG KÝ</h2>
+      <label>Thời lượng hành trình <span class="hint">(VD: 7–9 ngày)</span></label><input name="journey_days">
+      <label>Lời nhắn sau khi đăng ký thành công</label><input name="success_msg">
+    </div>
+      <div class="card px">
+      <h2><span class="pxf">05</span> LỊCH HỌC</h2>
+      <p class="note" style="margin:0 0 6px">Ghi đúng như muốn hiện trên trang. Lịch hiện ở phần đầu trang, khối “Lịch khai giảng” trong Chương trình học và dưới tiêu đề form đăng ký.</p>
+      <div class="row">
+        <div><label>Ngày khai giảng</label><input name="sch_open"></div>
+        <div><label>Hạn đăng ký</label><input name="sch_deadline"></div>
+      </div>
+      <label>Pre-work <span class="hint">(khoảng ngày)</span></label><input name="sch_prework">
+      <label>Online 1 <span class="hint">(ngày · giờ)</span></label><input name="sch_live1">
+      <label>Video thực hành <span class="hint">(khoảng ngày)</span></label><input name="sch_video">
+      <label>Online 2 <span class="hint">(ngày · giờ)</span></label><input name="sch_live2">
+    </div>
+  </form>
+</div>
+
+<div class="bar" id="bar" style="display:none">
+  <span class="status" id="status">Chưa có thay đổi</span>
+  <button class="btn" id="save" type="button">💾 Lưu & cập nhật trang</button>
+</div>
+
+<script>
+  const API='https://script.google.com/macros/s/AKfycbyusJ6weyEa7Zu0aNQmCaZ7LRS7vazWeZnl529ae42NuXNex8Y-1TanN4xQXaLLqcg/exec';
+  // Giá trị mặc định = nội dung đang có trên trang
+  const DEFAULTS={
+    title_1:'Cho Đi',title_2:'Có Chiến Lược',course_name:'Cho Đi Có Chiến Lược',
+    tagline_1:'Biến chuyên môn thành',tagline_2:'bộ quà tặng',
+    hero_desc:'Trước đây, một món quà digital tốn vài tuần và cả một đội làm. Giờ chỉ cần vài giờ cùng AI, bạn tự làm, tự sửa, và hiện thực hóa bao nhiêu ý tưởng cũng được: quà hút khách hơn, chuyển đổi tốt hơn.',
+    price_eb:'2.460.000',price_std:'2.860.000',saving:'Tiết kiệm 400K',eb_deadline:'2026-12-12T23:59:59+07:00',
+    journey_days:'7–9 ngày',sch_open:'Thứ Sáu, 18/12/2026',sch_prework:'18/12 – 20/12/2026',sch_live1:'Thứ Hai, 21/12/2026 · 20:00 – 22:30',sch_video:'22/12 – 25/12/2026',sch_live2:'Thứ Bảy, 26/12/2026 · 20:00 – 22:30',sch_deadline:'Thứ Năm, 17/12/2026',success_msg:'Đội ngũ sẽ liên hệ qua email sớm nhất.'
+  };
+  const $=s=>document.querySelector(s);
+  const ed=$('#editor'),st=$('#status');
+  let pass='';
+  const post=params=>fetch(API,{method:'POST',body:new URLSearchParams(params)}).then(r=>r.json());
+  const toLocal=iso=>{const d=new Date(iso);if(isNaN(d))return'';const v=new Date(d.getTime()+7*3600e3);return v.toISOString().slice(0,16)};
+  const toIso=loc=>loc?loc+':00+07:00':'';
+
+  function fill(c){Object.keys(DEFAULTS).forEach(k=>{const el=ed.elements[k];if(!el)return;const v=(c&&c[k])||DEFAULTS[k];el.value=k==='eb_deadline'?toLocal(v):v})}
+  async function openEditor(){
+    $('#login').style.display='none';ed.style.display='block';$('#bar').style.display='flex';$('#logout').style.display='';
+    st.textContent='Đang tải nội dung…';fill(null);
+    try{const d=await fetch(API).then(r=>r.json());fill(d.content);st.textContent='Đã tải nội dung hiện tại'}catch(e){st.textContent='Không tải được nội dung, đang hiện giá trị mặc định'}
+  }
+
+  $('#login').addEventListener('submit',async e=>{
+    e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#loginErr').textContent='';
+    try{const r=await post({action:'login',pass:$('#pass').value});
+      if(r.ok){pass=$('#pass').value;try{sessionStorage.setItem('gp_pass',pass)}catch(_){}openEditor()}
+      else $('#loginErr').textContent='Sai mật khẩu, thử lại nhé.';
+    }catch(err){$('#loginErr').textContent='Không kết nối được máy chủ.'}
+    b.disabled=false;
+  });
+  $('#logout').onclick=()=>{try{sessionStorage.removeItem('gp_pass')}catch(_){}location.reload()};
+  ed.addEventListener('input',()=>{st.className='status';st.textContent='Có thay đổi chưa lưu'});
+  $('#save').onclick=async()=>{
+    const b=$('#save');b.disabled=true;st.className='status';st.textContent='Đang lưu…';
+    const data={};Object.keys(DEFAULTS).forEach(k=>{const el=ed.elements[k];data[k]=k==='eb_deadline'?toIso(el.value):el.value.trim()});
+    try{const r=await post({action:'save',pass,data:JSON.stringify(data)});
+      if(r.ok){st.className='status ok';st.textContent='✓ Đã lưu! Tải lại trang chính để thấy thay đổi.'}
+      else{st.className='status bad';st.textContent=r.error||'Lưu không thành công'}
+    }catch(err){st.className='status bad';st.textContent='Lỗi kết nối, thử lại nhé.'}
+    b.disabled=false;
+  };
+  // Giữ đăng nhập trong phiên làm việc
+  try{const p=sessionStorage.getItem('gp_pass');if(p){pass=p;openEditor()}}catch(_){}
+</script>
+</body>
+</html>

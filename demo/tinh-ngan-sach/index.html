@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máy Tính Ngân Sách Quảng Cáo – Demo quà tặng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#023830;--lime:#C8DE31;--cream:#F2EDE3;--coral:#DF8570}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:'Be Vietnam Pro',sans-serif;background:var(--cream);color:var(--green);min-height:100vh}
+  header{background:var(--green);color:var(--cream);padding:18px 40px;display:flex;justify-content:space-between;align-items:center}
+  header b{font-family:'Playfair Display',serif;font-size:22px}header b em{color:var(--lime)}
+  header span{font-size:13px;opacity:.7}
+  .hero{text-align:center;padding:56px 24px 32px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;border:2px solid var(--green);border-radius:99px;padding:6px 16px;margin-bottom:18px}
+  h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.15}h1 em{color:#6f8a00}
+  .hero p{max-width:620px;margin:16px auto 0;font-size:18px;line-height:1.6;opacity:.8}
+  .card{max-width:880px;margin:0 auto 60px;background:#fff;border-radius:28px;box-shadow:0 20px 60px rgba(2,56,48,.12);padding:40px;display:grid;gap:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+  label small{font-weight:400;opacity:.6;margin-left:6px}
+  .in{display:flex;align-items:center;border:2px solid #e3ddd0;border-radius:14px;padding:0 16px;background:#faf8f3;transition:.2s}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;border:0;background:none;font:800 22px 'Be Vietnam Pro';color:var(--green);padding:14px 0;outline:0;width:100%}
+  .in span{font-weight:600;opacity:.5}
+  button{background:var(--green);color:var(--lime);border:0;border-radius:99px;font:800 18px 'Be Vietnam Pro';padding:18px;cursor:pointer;transition:.2s}
+  button:hover{transform:translateY(-2px)}
+  .res{display:none;background:var(--green);color:var(--cream);border-radius:22px;padding:32px}
+  .res.on{display:block;animation:up .5s ease}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}}
+  .res h2{font-size:13px;letter-spacing:.18em;color:var(--lime);margin-bottom:18px}
+  .big{font-family:'Playfair Display',serif;font-size:56px;color:var(--lime);line-height:1}
+  .big small{font-size:20px;color:var(--cream);font-family:'Be Vietnam Pro'}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .grid3 div{background:rgba(255,255,255,.07);border-radius:14px;padding:16px}
+  .grid3 b{display:block;font-size:26px;margin-top:4px}
+  .grid3 span{font-size:13px;opacity:.7}
+  .bar{height:12px;border-radius:12px;background:rgba(255,255,255,.12);margin-top:24px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:12px;transition:width 1.2s ease}
+  .tip{margin-top:22px;background:var(--cream);color:var(--green);border-radius:16px;padding:18px 20px;line-height:1.6}
+  .tip b{color:#b5513b}
+  .cta{display:block;margin-top:18px;text-align:center;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:16px}
+  footer{text-align:center;padding:0 0 40px;font-size:13px;opacity:.6}
+</style>
+</head>
+<body>
+<header><b>Chuyên gia <em>của bạn</em></b><span>Quà tặng miễn phí · Bản demo</span></header>
+<section class="hero">
+  <span class="tag">CÔNG CỤ TÍNH MIỄN PHÍ</span>
+  <h1>Cần bao nhiêu tiền<br><em>chạy quảng cáo</em> mỗi tháng?</h1>
+  <p>Nhập mục tiêu doanh thu và vài con số quen thuộc, công cụ tính ngay ngân sách bạn cần.</p>
+</section>
+<div class="card">
+  <div class="row">
+    <div><label>Doanh thu mục tiêu / tháng</label><div class="in"><input id="rev" inputmode="numeric" placeholder="0"><span>đ</span></div></div>
+    <div><label>Giá trị trung bình 1 đơn</label><div class="in"><input id="aov" inputmode="numeric" placeholder="0"><span>đ</span></div></div>
+  </div>
+  <div class="row">
+    <div><label>Tỉ lệ chốt đơn <small>người nhắn → người mua</small></label><div class="in"><input id="cr" inputmode="decimal" placeholder="0"><span>%</span></div></div>
+    <div><label>Chi phí 1 tin nhắn <small>ước tính</small></label><div class="in"><input id="cpm" inputmode="numeric" placeholder="0"><span>đ</span></div></div>
+  </div>
+  <button id="go" type="button">Tính ngân sách →</button>
+  <div class="res" id="res">
+    <h2>KẾT QUẢ CỦA BẠN</h2>
+    <div class="big"><span id="budget">0</span> <small>đ / tháng</small></div>
+    <div class="grid3">
+      <div><span>Số đơn cần bán</span><b id="orders">0</b></div>
+      <div><span>Số tin nhắn cần có</span><b id="msgs">0</b></div>
+      <div><span>Chi phí / doanh thu</span><b id="ratio">0%</b></div>
+    </div>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="tip" id="tip"></div>
+    <a class="cta" href="#" onclick="return false">Đặt lịch tư vấn tối ưu quảng cáo →</a>
+  </div>
+</div>
+<footer>Bản demo minh họa · Khóa học Cho Đi Có Chiến Lược · Founder's North</footer>
+<script>
+  const n=id=>{const v=document.getElementById(id).value;return (id==='cr'?+v.replace(',','.').replace(/[^\d.]/g,''):+v.replace(/\D/g,''))||0};
+  const f=x=>Math.round(x).toLocaleString('vi-VN');
+  document.querySelectorAll('#rev,#aov,#cpm').forEach(i=>i.addEventListener('input',()=>{const v=i.value.replace(/\D/g,'');i.value=v?(+v).toLocaleString('vi-VN'):''}));
+  document.getElementById('go').onclick=()=>{
+    const rev=n('rev'),aov=n('aov'),cr=n('cr')/100,cpm=n('cpm');
+    if(!rev||!aov||!cr||!cpm)return;
+    const orders=Math.ceil(rev/aov),msgs=Math.ceil(orders/cr),budget=msgs*cpm,ratio=budget/rev*100;
+    const r=document.getElementById('res');r.classList.remove('on');void r.offsetWidth;r.classList.add('on');
+    const el=document.getElementById('budget');let t0=null;
+    const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=f(budget*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+    document.getElementById('orders').textContent=f(orders);
+    document.getElementById('msgs').textContent=f(msgs);
+    document.getElementById('ratio').textContent=ratio.toFixed(1)+'%';
+    setTimeout(()=>document.getElementById('barI').style.width=Math.min(ratio*3,100)+'%',100);
+    document.getElementById('tip').innerHTML=ratio<=20
+      ?'<b>Khá ổn!</b> Chi phí quảng cáo chiếm '+ratio.toFixed(1)+'% doanh thu. Tăng tỉ lệ chốt đơn thêm 1–2% sẽ giúp bạn tiết kiệm đáng kể.'
+      :'<b>Hơi cao!</b> Chi phí quảng cáo chiếm '+ratio.toFixed(1)+'% doanh thu. Hãy cải thiện kịch bản tư vấn để tăng tỉ lệ chốt đơn trước khi tăng ngân sách.';
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+</script>
+</body>
+</html>

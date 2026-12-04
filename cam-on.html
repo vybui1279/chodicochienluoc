@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hoàn thành nhiệm vụ đầu tiên – Cho Đi Có Chiến Lược</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Playfair+Display:ital,wght@0,600;1,600&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#023830;--g2:#0b4a3f;--lime:#C8DE31;--cream:#F2EDE3;--coral:#DF8570;--px:'Press Start 2P',monospace;--ui:'Be Vietnam Pro',sans-serif}
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;background:var(--green);color:var(--cream);font-family:var(--ui);overflow-x:hidden;
+    background-image:radial-gradient(circle at 50% 18%,rgba(200,222,49,.18),transparent 55%),linear-gradient(rgba(242,237,227,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,227,.04) 1px,transparent 1px);
+    background-size:auto,24px 24px,24px 24px}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+  main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:44px 20px 60px;text-align:center}
+
+  .clear{font-family:var(--px);font-size:clamp(18px,4.6vw,34px);color:var(--lime);letter-spacing:.04em;text-shadow:4px 4px 0 #000;animation:zoom .7s steps(5) both,flash 1.2s steps(2) .7s 4}
+  @keyframes zoom{from{transform:scale(3);opacity:0}}
+  @keyframes flash{50%{color:var(--cream)}}
+  .xp{max-width:420px;margin:22px auto 0;text-align:left}
+  .xp-l{display:flex;justify-content:space-between;font-family:var(--px);font-size:9px;color:var(--lime);margin-bottom:8px}
+  .xp-b{height:18px;background:#012b25;box-shadow:0 0 0 3px var(--cream),0 0 0 6px #000;padding:3px}
+  .xp-b i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--lime) 0 14px,#a9bd20 14px 16px);animation:fill 1.4s steps(14) .5s forwards}
+  @keyframes fill{to{width:100%}}
+
+  .trophy{width:132px;height:132px;margin:34px auto 6px;position:relative;animation:pop .5s steps(4) 1.6s both}
+  .trophy svg{width:100%;height:100%;display:block;animation:bob 1s steps(2) 2.2s infinite;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.45))}
+  .trophy .sp{position:absolute;font-family:var(--px);color:var(--lime);font-size:16px;animation:twk 1s steps(2) infinite}
+  .trophy .s1{left:-24px;top:16px}.trophy .s2{right:-26px;top:4px;animation-delay:.3s;color:var(--coral)}.trophy .s3{right:-14px;bottom:10px;animation-delay:.6s}
+  @keyframes pop{from{transform:scale(0)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes twk{50%{opacity:0}}
+
+  h1{font-family:'Playfair Display',serif;font-size:clamp(34px,7vw,54px);line-height:1.15;margin-top:14px}h1 em{color:var(--lime)}
+  .sub{font-size:17px;line-height:1.65;opacity:.9;margin:12px auto 0;max-width:520px}
+  .code{display:inline-flex;gap:10px;align-items:center;margin-top:22px;background:var(--lime);color:var(--green);font-weight:800;padding:10px 18px;box-shadow:4px 4px 0 #000;letter-spacing:.05em}
+  .code small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+
+  .panel{margin-top:38px;text-align:left;background:var(--g2);box-shadow:0 0 0 3px var(--lime),8px 8px 0 3px rgba(0,0,0,.35);padding:24px 22px}
+  .ph{font-family:var(--px);font-size:11px;color:var(--lime);margin-bottom:18px;display:flex;justify-content:space-between;gap:10px}
+  .loot{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .loot li{display:flex;gap:12px;align-items:center;background:rgba(242,237,227,.07);padding:12px;opacity:0;animation:drop .4s steps(4) forwards;position:relative}
+  .loot li:nth-child(1){animation-delay:2.1s}.loot li:nth-child(2){animation-delay:2.35s}.loot li:nth-child(3){animation-delay:2.6s}.loot li:nth-child(4){animation-delay:2.85s}
+  @keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1}}
+  .loot .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--cream);font-size:22px;box-shadow:3px 3px 0 #000}
+  .loot b{display:block;font-size:15px;line-height:1.3}.loot span{font-size:13px;opacity:.7}
+  .loot .plus{position:absolute;right:10px;top:8px;font-family:var(--px);font-size:9px;color:var(--lime)}
+
+  .quest{list-style:none;padding:0;display:grid;gap:12px;counter-reset:q}
+  .quest li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15.5px;line-height:1.55}
+  .quest li::before{content:counter(q);width:34px;height:34px;display:grid;place-items:center;background:var(--coral);color:#381008;font-family:var(--px);font-size:11px;box-shadow:3px 3px 0 #000}
+  .quest b{color:var(--lime)}
+
+  .back{display:inline-block;margin-top:36px;background:var(--cream);color:var(--green);font-weight:800;text-decoration:none;padding:14px 22px;box-shadow:5px 5px 0 #000;transition:.15s}
+  .back:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+  .press{margin-top:18px;font-family:var(--px);font-size:9px;color:var(--lime);animation:twk 1s steps(2) infinite}
+  @media (max-width:560px){.loot{grid-template-columns:1fr}.panel{padding:20px 16px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.xp-b i{width:100%}.loot li,.trophy{opacity:1}}
+  .snd{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--lime);color:var(--green);border:0;font-family:var(--px);font-size:10px;padding:12px 14px;box-shadow:4px 4px 0 #000;cursor:pointer;animation:twk 1s steps(2) 3}
+  .snd[hidden]{display:none}
+</style>
+</head>
+<body>
+<button type="button" class="snd" id="snd" hidden aria-label="Bật âm thanh chúc mừng">♪ SOUND ON</button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div class="clear">QUEST 1 CLEAR!</div>
+  <div class="xp" aria-hidden="true"><div class="xp-l"><span>PAYMENT</span><span>100%</span></div><div class="xp-b"><i></i></div></div>
+
+  <div class="trophy" aria-hidden="true">
+    <svg id="cup" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg>
+    <span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span>
+  </div>
+
+  <h1>Bạn đã hoàn thành<br><em>nhiệm vụ đầu tiên!</em></h1>
+  <p class="sub">Thanh toán thành công – suất học <b data-c="course_name">Cho Đi Có Chiến Lược</b> giờ đã thuộc về bạn. Hành trình làm quà chính thức bắt đầu từ đây.</p>
+  <div class="code" id="code" hidden><small>Mã đơn</small><span id="codeV"></span></div>
+
+  <section class="panel">
+    <div class="ph"><span>LOOT UNLOCKED</span><span>4/4</span></div>
+    <ul class="loot">
+      <li><span class="ic" aria-hidden="true">🎟️</span><div><b>Suất học chính thức</b><span>Đã giữ chỗ cho bạn</span></div><em class="plus">+1</em></li>
+      <li><span class="ic" aria-hidden="true">📅</span><div><b>Khai giảng</b><span data-c="sch_open">Thứ Sáu, 18/12/2026</span></div><em class="plus">+1</em></li>
+      <li><span class="ic" aria-hidden="true">🎬</span><div><b>Video xem lại trọn đời</b><span>Học lại bất cứ lúc nào</span></div><em class="plus">+1</em></li>
+      <li><span class="ic" aria-hidden="true">🎁</span><div><b>7 vật phẩm Founder’s North</b><span>Cẩm nang, thư viện layout & 100+ ý tưởng quà</span></div><em class="plus">+1</em></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><span>NEXT QUEST</span><span>▶</span></div>
+    <ol class="quest">
+      <li><span>Để ý <b>email</b> bạn đã đăng ký – thông tin vào lớp sẽ được gửi tới bạn sớm nhất.</span></li>
+      <li><span>Chưa thấy email? Kiểm tra thêm hộp thư <b>Spam / Quảng cáo</b>.</span></li>
+      <li><span>Lưu lại <b>mã đơn</b> ở trên để tiện đối chiếu khi cần.</span></li>
+    </ol>
+  </section>
+
+  <a class="back" href="index.html">← Về trang khóa học</a>
+  <p class="press" aria-hidden="true">THANKS FOR PLAYING</p>
+</main>
+<script>
+  // Mã đơn
+  const o=new URLSearchParams(location.search).get('order')||(()=>{try{return sessionStorage.getItem('gp_order')}catch(_){}})();
+  if(o&&/^[A-Z0-9]{4,20}$/i.test(o)){document.getElementById('codeV').textContent=o.toUpperCase();document.getElementById('code').hidden=false}
+
+  // Nội dung lấy từ trang admin (ngày khai giảng, tên khóa)
+  fetch('https://script.google.com/macros/s/AKfycbyusJ6weyEa7Zu0aNQmCaZ7LRS7vazWeZnl529ae42NuXNex8Y-1TanN4xQXaLLqcg/exec')
+    .then(r=>r.json()).then(d=>{const c=d&&d.content;if(!c)return;document.querySelectorAll('[data-c]').forEach(el=>{if(c[el.dataset.c])el.textContent=c[el.dataset.c]})}).catch(()=>{});
+
+  // Cúp pixel 16x16
+  const M=['....YYYYYYYY....','..YYYYYYYYYYYY..','YY.YyyyyyyyyY.YY','Y..YyWWyyyyyY..Y','Y..YyWyyyyyyY..Y','.Y.YyyyyyyyyY.Y.','..YYyyyyyyyyYY..','....YyyyyyyY....','.....YyyyyY.....','......YyyY......','.......YY.......','.......YY.......','.....DDDDDD.....','....DLLLLLLD....','....DDDDDDDD....','................'];
+  const col={Y:'#000',y:'#C8DE31',W:'#F2EDE3',D:'#000',L:'#DF8570'};
+  document.getElementById('cup').innerHTML=M.map((r,y)=>[...r].map((ch,x)=>col[ch]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${col[ch]==='#000'&&ch==='Y'?'#0f1a10':col[ch]}"/>`:'').join('')).join('');
+
+  // Pháo giấy pixel
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const cv=document.getElementById('fx'),ctx=cv.getContext('2d'),C=['#C8DE31','#DF8570','#F2EDE3','#ffd34d'];let P=[];
+    const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+    const burst=(x,n)=>{for(let i=0;i<n;i++)P.push({x,y:innerHeight*.28,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:4+Math.floor(Math.random()*3)*3,c:C[i%4],l:140+Math.random()*80})};
+    setTimeout(()=>{burst(innerWidth*.5,90)},1500);setTimeout(()=>{burst(innerWidth*.2,50);burst(innerWidth*.8,50)},2100);
+    let rain=0;const step=()=>{ctx.clearRect(0,0,cv.width,cv.height);
+      if(rain++<240&&rain%6===0)P.push({x:Math.random()*innerWidth,y:-10,vx:(Math.random()-.5)*2,vy:2,s:6,c:C[rain%4],l:400});
+      P=P.filter(p=>p.l-->0&&p.y<cv.height+20);
+      for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=Math.min(p.vy,7);ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x/3)*3,Math.round(p.y/3)*3,p.s,p.s)}
+      if(P.length||rain<240)requestAnimationFrame(step);else ctx.clearRect(0,0,cv.width,cv.height)};
+    requestAnimationFrame(step);
+  }
+
+  // Nhạc chiến thắng 8-bit (tự tạo bằng Web Audio, không cần file)
+  (()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let ac;const btn=document.getElementById('snd');
+    const fanfare=()=>{const t0=ac.currentTime+.05,v=ac.createGain();v.gain.value=.12;v.connect(ac.destination);
+      const N=[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.18],[784,.5,.08],[1047,.6,.5],[1319,.6,.5],[1568,1.15,.12],[2093,1.27,.45]];
+      for(const[f,s,d]of N){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(1,t0+s+.01);g.gain.setValueAtTime(1,t0+s+d*.7);g.gain.linearRampToValueAtTime(0,t0+s+d);
+        o.connect(g).connect(v);o.start(t0+s);o.stop(t0+s+d+.02)}};
+    const play=()=>{try{ac=ac||new AC();ac.resume().then(()=>{if(ac.state==='running'){btn.hidden=true;fanfare()}})}catch(_){}};
+    btn.onclick=play;
+    setTimeout(()=>{try{ac=new AC();if(ac.state==='running')fanfare();else{btn.hidden=false;addEventListener('pointerdown',play,{once:true})}}catch(_){}},1500);
+  })();
+</script>
+</body>
+</html>
