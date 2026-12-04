@@ -883,11 +883,11 @@
   .gs-browser{display:flex;flex-direction:column}
   .gs-bar-top{display:flex;gap:6px;padding:9px 12px;background:#e9e4d8;border-bottom:2px solid var(--green)}
   .gs-bar-top i{width:10px;height:10px;border-radius:50%;background:var(--coral)}.gs-bar-top i:nth-child(2){background:#e8c34a}.gs-bar-top i:nth-child(3){background:var(--lime)}
-  .gs-vis .gs-scr img{aspect-ratio:4/5;object-fit:cover;object-position:50% 0;animation:gsScroll 10s ease-in-out .5s infinite}
+  .gs-vis .gs-scr img{aspect-ratio:4/5;object-fit:cover;object-position:50% 0;animation:gsScroll 6s ease-in-out .3s infinite}
   .gs-vis .gs-scr video{aspect-ratio:4/5;object-fit:cover;object-position:top}
   @media (max-width:700px){.gs-vis .gs-scr video[data-src-m]{aspect-ratio:430/760}.gs-vis .gs-scr picture img{aspect-ratio:430/760}}
   .gs-scr:hover img{animation-play-state:paused}
-  @keyframes gsScroll{0%,6%{object-position:50% 0}88%,99%{object-position:50% 100%}100%{object-position:50% 0}}
+  @keyframes gsScroll{0%,3%{object-position:50% 0}70%,96%{object-position:50% 100%}100%{object-position:50% 0}}
   @media (prefers-reduced-motion:reduce){.gs-vis .gs-scr img{animation:none}}
   .gs-no{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--lime)}
   .gs-info h3{font-size:26px;margin:6px 0 6px}
