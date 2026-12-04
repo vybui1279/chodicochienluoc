@@ -1233,6 +1233,12 @@
   .bgm-tip::after{content:'';position:absolute;left:22px;bottom:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--lime)}
   .bgm-tip.on{opacity:1;transform:none}
   @media (max-width:640px){.bgm{left:10px;bottom:10px;padding:9px;gap:0;box-shadow:0 0 0 2px var(--lime),3px 3px 0 2px #000}.bgm:not(.on){box-shadow:0 0 0 2px rgba(242,237,227,.5),3px 3px 0 2px #000}.bgm #bgmL{display:none}.bgm-tip{left:10px;bottom:58px;font-size:13px}.bgm-tip::after{left:12px}}
+  .bn-more{display:none}
+  @media (max-width:700px){
+    .bn-grid:not(.open) .bn:nth-child(n+3){display:none}
+    .bn-more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;background:var(--lime);color:var(--green);border:0;font:800 16px var(--ui);padding:16px;cursor:pointer;box-shadow:4px 4px 0 #000}
+    .bn-more small{font-family:'Press Start 2P',monospace;font-size:9px}
+  }
 </style>
 <script>document.documentElement.classList.add('js');
 // Tải lại trang luôn quay về đầu (phần hero), trừ khi link có #mục cụ thể
@@ -1682,7 +1688,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <p class="lead">Vào lớp là mở khóa ngay <strong>7 vật phẩm</strong> hỗ trợ – mang theo suốt hành trình làm quà của bạn.</p>
       <div class="loot-bar" aria-hidden="true"><span>INVENTORY</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>7/7</b></div>
     </div>
-    <div class="bn-grid">
+    <div class="bn-grid" id="bnGrid">
       <div class="bn rv"><img src="images/bonus-landing.webp" alt="Cẩm Nang Xây Landing Page A-Z Bằng AI Agent"><div class="bn-bd"><h3>Cẩm Nang Xây Landing Page A-Z Bằng AI Agent</h3><p>Toàn bộ kiến thức học được tài liệu hóa, giúp bạn nắm vững từng bước thực hành mà không sợ quên bài.</p></div></div>
       <div class="bn rv"><img src="images/bonus-layout.webp" alt="Thư viện layout thiết kế"><div class="bn-bd"><h3>Thư Viện Layout Thiết Kế Cho Page Thêm Sinh Động</h3><p>Tiết kiệm hàng giờ suy nghĩ bố cục, chỉ cần ráp vào là có ngay một trang đích chuyên nghiệp.</p></div></div>
       <div class="bn rv"><img src="images/bonus-typo.webp" alt="Cẩm nang Typography"><div class="bn-bd"><h3>Cẩm Nang Typography Chọn Font Chữ Phù Hợp</h3><p>Bí kíp phối hợp font chữ giúp nội dung dễ đọc, sang trọng và truyền tải đúng thông điệp thương hiệu.</p></div></div>
@@ -1691,6 +1697,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <div class="bn rv"><div class="bn-cover c1" aria-hidden="true"><i data-sprite="bulb"></i><span>100+ Ý TƯỞNG</span></div><div class="bn-bd"><h3>Thư Viện Ý Tưởng Quà Tặng Theo Ngành</h3><p>Hơn 100 ý tưởng quà đã chia sẵn theo lĩnh vực – hết cảnh ngồi nghĩ “mình nên tặng gì”.</p></div></div>
       <div class="bn rv"><div class="bn-cover c2" aria-hidden="true"><i data-sprite="check"></i><span>30 NGÀY</span></div><div class="bn-bd"><h3>Kế Hoạch Bộ Quà 30 Ngày</h3><p>Mẫu điền sẵn để biến một món quà thành cả hệ thống quà dẫn khách tới sản phẩm trả phí.</p></div></div>
     </div>
+    <button type="button" class="bn-more" id="bnMore" aria-expanded="false" aria-controls="bnGrid">Xem thêm 5 vật phẩm <small>▼</small></button>
   </div>
 </section>
 
@@ -2312,6 +2319,11 @@ document.querySelector('.cs-sel').addEventListener('keydown',e=>{const i=bs.find
   // Tạm dừng khi chuyển sang tab khác
   document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
 })();
+</script>
+<script>
+(()=>{const b=document.getElementById('bnMore'),g=document.getElementById('bnGrid');if(!b)return;
+b.onclick=()=>{const o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'Thu gọn <small>▲</small>':'Xem thêm 5 vật phẩm <small>▼</small>';
+g.querySelectorAll('.bn').forEach(e=>e.classList.add('in'));if(!o)g.scrollIntoView({block:'start'})}})();
 </script>
 </body>
 </html>
