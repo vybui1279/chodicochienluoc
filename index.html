@@ -177,6 +177,7 @@
   .step.rev .vis{order:3;padding:0 0 0 30px}
   .step.rev .dot{order:2}
   .step.rev .txt{order:1;padding:0 30px 0 0;text-align:right}
+  .step.rev .txt .cc{justify-content:flex-end}
   .kind{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
   .txt h3{font-size:clamp(30px,3.4vw,44px);margin:10px 0 14px}
   .txt p{font-size:20px;opacity:.85}.txt strong{color:var(--cream);font-weight:600}
@@ -200,6 +201,7 @@
     .step,.step.rev{grid-template-columns:80px 1fr;gap:0 16px;margin-bottom:56px}
     .step .dot,.step.rev .dot{order:1;grid-row:1 / span 2;align-self:start;width:80px;height:80px;font-size:36px}
     .step .txt,.step.rev .txt{order:2;padding:0;text-align:left}
+    .step.rev .txt .cc{justify-content:flex-start}
     .step .vis,.step.rev .vis{order:3;grid-column:2;padding:0;margin-top:20px}
     .win img,.mock{height:190px}
   }
@@ -1672,7 +1674,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <div class="step vip rv">
         <div class="vis"><div class="coach"><div class="coach-top"><span>● Google Meet · 1:1 · 45:00</span><b>SLOT TOP 10</b></div><div class="coach-body"><div class="coach-p g">Giảng viên</div><div class="coach-p y">Bạn</div><div class="coach-list"><i>✓</i> Ý tưởng quà có đúng “nỗi đau” của khách?<br><i>✓</i> Món quà đã đủ “hay” và “có GU” chưa?<br><i>✓</i> Đường dẫn khách sang bước tiếp theo<br><s>Loay hoay một mình</s></div></div></div></div>
         <div class="dot">★</div>
-        <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Sửa Bài Riêng</h3><p>Ngồi riêng với giảng viên 45 phút để <strong>audit ý tưởng quà</strong>, <strong>soát lại món quà bạn đang làm</strong> và gỡ đúng chỗ bạn đang kẹt – để bước vào Online 2 với một món quà đã chỉnh chu.</p><span class="out">▶ Đầu ra: danh sách sửa ưu tiên dành riêng cho món quà của bạn</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span><span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></div>
+        <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Góc Nhìn Từ Chuyên Gia</h3><p>Một buổi 45 phút chỉ dành cho bạn: giảng viên cùng bạn <strong>rà lại ý tưởng, nhận diện và từng món quà</strong>, gỡ đúng chỗ bạn đang kẹt.</p><span class="out">▶ Đầu ra: nhận xét chi tiết + hướng sửa cho từng món quà</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span><span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></div>
       </div>
 
       <div class="stage live rv">Online 2</div>
@@ -1770,7 +1772,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <li><span>Buổi Khai Mở Món Quà Đầu Tiên<small>Online 1 · Google Meet, có record</small></span><em>1.200.000đ</em></li>
           <li><span>Thư Viện Video Làm Quà Cùng AI<small>5 module, xem lại bất cứ lúc nào</small></span><em>1.500.000đ</em></li>
           <li><span>Kho Prompt Làm Quà<small>Dùng ngay cho từng loại quà</small></span><em>690.000đ</em></li>
-          <li class="rc-vip"><span>★ Coaching 1:1 Sửa Bài Riêng<small>45 phút · đặc quyền 10 người đăng ký đầu tiên</small></span><em>TOP 10</em></li>
+          <li class="rc-vip"><span>★ Coaching 1:1 cùng chuyên gia<small>45 phút · đặc quyền 10 người đăng ký đầu tiên</small></span><em>TOP 10</em></li>
           <li><span>Hot-seat Audit & Ra Mắt<small>Online 2 · Google Meet, có record</small></span><em>1.200.000đ</em></li>
           <li><span>Group Zalo đồng hành<small><span data-edit="journey_days">7–9 ngày</span>, hỗ trợ mỗi ngày</small></span><em>590.000đ</em></li>
           <li class="rc-sec">QUÀ TẶNG KÈM</li>
@@ -1852,7 +1854,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <div class="pk">
           <label class="pko"><input type="radio" name="goi" value="Cho Đi Có Chiến Lược" data-edit-value="course_name" checked><span class="pkc"><i class="ck"></i><b data-edit="course_name">Cho Đi Có Chiến Lược</b><small class="eb-only">Giá gốc: <s><span data-edit="price_std">2.860.000</span>đ</s></small><small class="eb" data-std="Học phí:">Early Bird:</small><strong class="eb-only"><span data-edit="price_eb">2.460.000</span>đ</strong><strong class="std-only"><span data-edit="price_std">2.860.000</span>đ</strong></span></label>
         </div>
-        <div class="vip-note"><span class="st">★</span><span><b>Đặc quyền 10 người đầu tiên:</b> tặng thêm 1 buổi <b>Coaching 1:1 sửa bài riêng</b> 45 phút cùng giảng viên. Tính theo thứ tự thanh toán thành công.<span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></span></div>
+        <div class="vip-note"><span class="st">★</span><span><b>Đặc quyền 10 người đầu tiên:</b> tặng thêm 1 buổi <b>Coaching 1:1</b> 45 phút cùng giảng viên. Tính theo thứ tự thanh toán thành công.<span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></span></div>
         <label class="rl" for="rn">Họ và tên</label>
         <input id="rn" required name="name" placeholder="Nguyễn Văn A">
         <label class="rl" for="rp">Số điện thoại (Zalo)</label>
