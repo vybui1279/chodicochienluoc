@@ -783,7 +783,7 @@
   .rc-list em{font-style:normal;font-weight:800;white-space:nowrap}
   .rc-list li.rc-free{color:#5F7A12}.rc-list li.rc-free em{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.08em;align-self:center;background:var(--lime);color:var(--green);padding:6px 7px}
   .rc-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-weight:700}
-  .rc-total s{font-size:20px;color:#B8604D;text-decoration-thickness:2px}
+  .rc-total b{font-size:20px;color:#B8604D}
   .rc-pay{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:14px 16px;background:var(--green);color:var(--cream)}
   .rc-pay span{font-weight:700;font-size:14px}.rc-pay small{opacity:.6;font-weight:500}
   .rc-pay b{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--lime);white-space:nowrap;font-variant-numeric:lining-nums}
@@ -1830,7 +1830,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <li><span>Bộ Prompt AI Lập Kế Hoạch Ra Mắt Quà</span><em>290.000đ</em></li>
           <li class="rc-free"><span>Học lại miễn phí các khóa tiếp theo – không giới hạn</span><em>VÔ GIÁ</em></li>
         </ul>
-        <div class="rc-total"><span>Tổng giá trị</span><s id="rcTotal">8.360.000đ</s></div>
+        <div class="rc-total"><span>TỔNG GIÁ TRỊ</span><b id="rcTotal">9.850.000đ</b></div>
         <div class="rc-pay"><span>Bạn chỉ đầu tư <small data-std="(Học phí)">(Early Bird)</small></span><b><span class="eb-only"><span data-edit="price_eb">2.460.000</span>đ</span><span class="std-only"><span data-edit="price_std">2.860.000</span>đ</span></b></div>
       </div>
 
@@ -2292,7 +2292,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     // Tổng giá trị = cộng các dòng trong hóa đơn
     function calcTotal(){
       const el=document.getElementById('rcTotal');if(!el)return;
-      const sum=[...document.querySelectorAll('.rc-list li:not(.rc-free):not(.rc-vip) em')].reduce((s,e)=>s+(parseInt(e.textContent.replace(/\D/g,''))||0),0);
+      const sum=[...document.querySelectorAll('.rc-list li:not(.rc-free) em')].reduce((s,e)=>s+(parseInt(e.textContent.replace(/\D/g,''))||0),0);
       el.textContent=sum.toLocaleString('vi-VN').replace(/,/g,'.')+'đ';
     }
     calcTotal();
