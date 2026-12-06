@@ -911,6 +911,18 @@
     .gs-title{display:none}.gs-tab{flex:none;width:auto;font-size:14px;padding:12px 14px}.gs-tab i{width:26px}.gs-cur{display:none}.gs-tab:hover{transform:none}}
   @media (max-width:700px){.gs-panel{grid-template-columns:1fr}.gs-stage{padding:18px}.gs-info h3{font-size:26px}}
 
+
+  .gs-nav{display:none}
+  @media (max-width:700px){
+    .gs-list{position:sticky;top:72px;z-index:5;background:var(--cream);margin:0 -16px;padding:8px 16px 10px;box-shadow:0 6px 10px -8px rgba(2,56,48,.35)}
+    .gsel{gap:14px;margin-top:30px}
+    .gs-tab{font-size:13px;padding:9px 12px}.gs-tab small{display:none}.gs-tab i{width:22px}
+    .gs-vis .gs-scr video[data-src-m],.gs-vis .gs-scr picture img,.gs-vis .gs-scr img,.gs-vis .gs-scr video{aspect-ratio:auto!important;height:46vh;max-height:400px}
+    .gs-panel{gap:16px}.gs-info h3{font-size:22px}.gs-what{margin-bottom:10px}.gs-stats{margin-bottom:10px}.gs-pros{margin-bottom:8px}
+    .gs-nav{display:flex;gap:10px;margin-top:16px}
+    .gs-nav button{flex:1;font-family:var(--ui);font-weight:800;font-size:13.5px;padding:12px;border:0;cursor:pointer;background:rgba(242,237,227,.12);color:var(--cream)}
+    .gs-nav button.nx{background:var(--lime);color:var(--green)}
+  }
   section{scroll-margin-top:72px}
   .personas.p4{grid-template-columns:repeat(4,1fr)}
   .personas.p4 .pz:last-child{grid-column:auto}
@@ -1148,6 +1160,7 @@
   .cs-chip{position:absolute;left:12px;right:12px;bottom:8px;font-style:normal;font-family:var(--ui);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
   .cs-chip::after{content:'▶ Bấm để chọn'}
   .cs-p.on .cs-chip{color:var(--green)}.cs-p.on .cs-chip::after{content:'● Đang xem'}
+  @media (max-width:600px){.cs-chip{white-space:nowrap;letter-spacing:.04em;font-size:10px;left:8px;right:8px}.cs-chip::after{content:'▶ Chọn'}}
   .cs-next{margin-top:16px;background:var(--lime);color:var(--green);border:0;font:800 14px var(--ui);padding:12px 18px;cursor:pointer;box-shadow:4px 4px 0 0 rgba(0,0,0,.3)}
   .cs-next:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 0 rgba(0,0,0,.3)}
   .cs-vis video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#111}
@@ -1256,6 +1269,10 @@
   .sc-row.vip .sc-k{background:#F5C85C;color:#3a2a00}
   .vip-note{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;background:rgba(245,200,92,.12);border:1.5px solid rgba(245,200,92,.6);border-radius:14px;padding:12px 14px;font:600 14px/1.5 var(--ui);color:var(--cream)}
   .vip-note b{color:#F5C85C}.vip-note .st{font-size:20px;line-height:1}
+  .cc{display:none;margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap}.cc.on{display:flex}
+  .cc-bar{display:flex;gap:3px}.cc-bar i{width:14px;height:14px;background:#F5C85C;box-shadow:inset -2px -2px 0 rgba(0,0,0,.2)}.cc-bar i.used{background:rgba(242,237,227,.18);box-shadow:none}
+  .cc-t{font:800 13px var(--ui);color:#F5C85C}.cc-t b{font-size:16px}
+  .vip-note.out{opacity:.75}.vip-note.out .cc-t{color:var(--cream)}
 </style>
 <script>document.documentElement.classList.add('js');
 // Tải lại trang luôn quay về đầu (phần hero), trừ khi link có #mục cụ thể
@@ -1645,7 +1662,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <div class="step vip rv">
         <div class="vis"><div class="coach"><div class="coach-top"><span>● Google Meet · 1:1 · 45:00</span><b>SLOT TOP 10</b></div><div class="coach-body"><div class="coach-p g">Giảng viên</div><div class="coach-p y">Bạn</div><div class="coach-list"><i>✓</i> Ý tưởng quà có đúng “nỗi đau” của khách?<br><i>✓</i> Món quà đã đủ “hay” và “có GU” chưa?<br><i>✓</i> Đường dẫn khách sang bước tiếp theo<br><s>Loay hoay một mình</s></div></div></div></div>
         <div class="dot">★</div>
-        <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Sửa Bài Riêng</h3><p>Ngồi riêng với giảng viên 45 phút để <strong>audit ý tưởng quà</strong>, <strong>soát lại món quà bạn đang làm</strong> và gỡ đúng chỗ bạn đang kẹt – để bước vào Online 2 với một món quà đã chỉnh chu.</p><span class="out">▶ Đầu ra: danh sách sửa ưu tiên dành riêng cho món quà của bạn</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span></div>
+        <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Sửa Bài Riêng</h3><p>Ngồi riêng với giảng viên 45 phút để <strong>audit ý tưởng quà</strong>, <strong>soát lại món quà bạn đang làm</strong> và gỡ đúng chỗ bạn đang kẹt – để bước vào Online 2 với một món quà đã chỉnh chu.</p><span class="out">▶ Đầu ra: danh sách sửa ưu tiên dành riêng cho món quà của bạn</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span><span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></div>
       </div>
 
       <div class="stage live rv">Online 2</div>
@@ -1825,7 +1842,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <div class="pk">
           <label class="pko"><input type="radio" name="goi" value="Cho Đi Có Chiến Lược" data-edit-value="course_name" checked><span class="pkc"><i class="ck"></i><b data-edit="course_name">Cho Đi Có Chiến Lược</b><small class="eb-only">Giá gốc: <s><span data-edit="price_std">2.860.000</span>đ</s></small><small class="eb" data-std="Học phí:">Early Bird:</small><strong class="eb-only"><span data-edit="price_eb">2.460.000</span>đ</strong><strong class="std-only"><span data-edit="price_std">2.860.000</span>đ</strong></span></label>
         </div>
-        <div class="vip-note"><span class="st">★</span><span><b>Đặc quyền 10 người đầu tiên:</b> tặng thêm 1 buổi <b>Coaching 1:1 sửa bài riêng</b> 45 phút cùng giảng viên. Tính theo thứ tự thanh toán thành công.</span></div>
+        <div class="vip-note"><span class="st">★</span><span><b>Đặc quyền 10 người đầu tiên:</b> tặng thêm 1 buổi <b>Coaching 1:1 sửa bài riêng</b> 45 phút cùng giảng viên. Tính theo thứ tự thanh toán thành công.<span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></span></div>
         <label class="rl" for="rn">Họ và tên</label>
         <input id="rn" required name="name" placeholder="Nguyễn Văn A">
         <label class="rl" for="rp">Số điện thoại (Zalo)</label>
@@ -2182,7 +2199,12 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     const gsWrap=document.querySelector('.gsel');if(gsWrap&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(en=>{const vd=document.querySelector('.gs-panel.on video');if(!vd)return;if(en.isIntersecting){if(!vd.src)vd.src=(matchMedia("(max-width:700px)").matches&&vd.dataset.srcM)||vd.dataset.src;vd.play().catch(()=>{})}else vd.pause()}),{rootMargin:'200px'}).observe(gsWrap)}
     const pick=b=>{tabs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));p.classList.toggle('on',on);p.hidden=!on;const vd=p.querySelector('video');if(vd){if(on){if(!vd.src)vd.src=(matchMedia("(max-width:700px)").matches&&vd.dataset.srcM)||vd.dataset.src;vd.play().catch(()=>{})}else vd.pause()}})};
     const center=b=>{const l=b.parentElement;if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
-    tabs.forEach((b,i)=>{b.addEventListener('click',()=>{pick(b);center(b)});b.addEventListener('keydown',e=>{const k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();const n=tabs.at((i+k)%tabs.length);n.focus();pick(n)}})});
+    const stage=document.querySelector(".gs-stage");
+    tabs.forEach((b,i)=>{const p=document.getElementById(b.getAttribute("aria-controls")),pv=tabs.at(i-1),nx=tabs[(i+1)%tabs.length],nm=t=>t.querySelector("span").lastChild.textContent.trim();
+      const nav=document.createElement("div");nav.className="gs-nav";nav.innerHTML='<button type="button" class="pv">‹ '+nm(pv)+'</button><button type="button" class="nx">'+nm(nx)+' ›</button>';
+      nav.children[0].onclick=()=>go(pv);nav.children[1].onclick=()=>go(nx);p.querySelector(".gs-info").appendChild(nav)});
+    function go(t){pick(t);center(t);const y=stage.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:"smooth"})}
+    tabs.forEach((b,i)=>{b.addEventListener('click',()=>{pick(b);center(b);if(innerWidth<=700){const y=stage.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:"smooth"})}});b.addEventListener('keydown',e=>{const k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();const n=tabs.at((i+k)%tabs.length);n.focus();pick(n)}})});
   })();
   // Gửi form đăng ký về Google Sheet "Gift Page - Data" (qua Apps Script Web App)
   const SHEET_URL='https://script.google.com/macros/s/AKfycbyusJ6weyEa7Zu0aNQmCaZ7LRS7vazWeZnl529ae42NuXNex8Y-1TanN4xQXaLLqcg/exec';
@@ -2197,6 +2219,18 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       if(c.title_1||c.title_2)document.title=`${c.title_1||'Cho Đi'} ${c.title_2||'Có Chiến Lược'} – ${c.tagline_1||'Biến chuyên môn thành'} ${c.tagline_2||'bộ quà tặng'} | Founder's North`;
       if(c.eb_deadline&&window.setEbDeadline)setEbDeadline(c.eb_deadline);
       calcTotal();
+      coachCount(c);
+    }
+    // Bộ đếm suất Coaching 1:1
+    function coachCount(c){
+      if(c.paid_count==null)return;
+      const n=parseInt(c.coach_slots)||10,used=Math.min(parseInt(c.paid_count)||0,n),left=n-used;
+      document.querySelectorAll('[data-cc]').forEach(el=>{
+        el.querySelector('.cc-bar').innerHTML=Array.from({length:n},(_,i)=>'<i'+(i<used?' class="used"':'')+'></i>').join('');
+        el.querySelector('.cc-t').innerHTML=left>0?'Còn <b>'+left+'/'+n+'</b> suất':'Đã trao hết '+n+' suất';
+        el.classList.add('on');
+      });
+      const note=document.querySelector('.vip-note');if(note)note.classList.toggle('out',left<=0);
     }
     // Tổng giá trị = cộng các dòng trong hóa đơn
     function calcTotal(){

@@ -58,6 +58,7 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important}.xp-b i{width:100%}.loot li,.trophy{opacity:1}}
   .snd{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--lime);color:var(--green);border:0;font-family:var(--px);font-size:10px;padding:12px 14px;box-shadow:4px 4px 0 #000;cursor:pointer;animation:twk 1s steps(2) 3}
   .snd[hidden]{display:none}
+  .vip{margin:26px auto 0;max-width:520px;background:#F5C542;color:#1c1400;padding:18px 20px;box-shadow:0 0 0 3px #000,6px 6px 0 3px rgba(0,0,0,.35);text-align:left;font-size:16px;line-height:1.55;animation:pop .5s steps(4) both}.vip[hidden]{display:none}.vip .rk{font-family:var(--px);font-size:10px;display:block;margin-bottom:8px}.vip b.n{font-size:22px}
 </style>
 </head>
 <body>
@@ -75,6 +76,7 @@
   <h1>Bạn đã hoàn thành<br><em>nhiệm vụ đầu tiên!</em></h1>
   <p class="sub">Thanh toán thành công – suất học <b data-c="course_name">Cho Đi Có Chiến Lược</b> giờ đã thuộc về bạn. Hành trình làm quà chính thức bắt đầu từ đây.</p>
   <div class="code" id="code" hidden><small>Mã đơn</small><span id="codeV"></span></div>
+  <div class="vip" id="vip" hidden><span class="rk">★ TOP 10 UNLOCKED</span>Chúc mừng! Bạn là học viên thứ <b class="n" id="vipN"></b> – đã mở khóa đặc quyền <b>Coaching 1:1 45 phút</b> sửa bài riêng cùng giảng viên. Lịch hẹn sẽ được gửi tới bạn sau buổi Online 1.</div>
 
   <section class="panel">
     <div class="ph"><span>LOOT UNLOCKED</span><span>4/4</span></div>
@@ -102,6 +104,9 @@
   // Mã đơn
   const o=new URLSearchParams(location.search).get('order')||(()=>{try{return sessionStorage.getItem('gp_order')}catch(_){}})();
   if(o&&/^[A-Z0-9]{4,20}$/i.test(o)){document.getElementById('codeV').textContent=o.toUpperCase();document.getElementById('code').hidden=false}
+
+  // Thứ tự học viên – TOP 10 nhận Coaching 1:1
+  if(o&&/^[A-Z0-9]{4,20}$/i.test(o)){const G="https://script.google.com/macros/s/AKfycbyusJ6weyEa7Zu0aNQmCaZ7LRS7vazWeZnl529ae42NuXNex8Y-1TanN4xQXaLLqcg/exec";let n=0;const chk=()=>fetch(G+"?action=check&order="+encodeURIComponent(o)).then(r=>r.json()).then(d=>{if(d&&d.paid&&d.rank){if(d.rank<=(+d.slots||10)){document.getElementById("vipN").textContent="#"+d.rank;document.getElementById("vip").hidden=false}}else if(++n<6)setTimeout(chk,4000)}).catch(()=>{});chk()}
 
   // Nội dung lấy từ trang admin (ngày khai giảng, tên khóa)
   fetch('https://script.google.com/macros/s/AKfycbyusJ6weyEa7Zu0aNQmCaZ7LRS7vazWeZnl529ae42NuXNex8Y-1TanN4xQXaLLqcg/exec')
