@@ -920,8 +920,8 @@
     .gs-vis .gs-scr video[data-src-m],.gs-vis .gs-scr picture img,.gs-vis .gs-scr img,.gs-vis .gs-scr video{aspect-ratio:auto!important;height:46vh;max-height:400px}
     .gs-panel{gap:16px}.gs-info h3{font-size:22px}.gs-what{margin-bottom:10px}.gs-stats{margin-bottom:10px}.gs-pros{margin-bottom:8px}
     .gs-nav{display:flex;gap:10px;margin-top:16px}
-    .gs-nav button{flex:1;font-family:var(--ui);font-weight:800;font-size:13.5px;padding:12px;border:0;cursor:pointer;background:rgba(242,237,227,.12);color:var(--cream)}
-    .gs-nav button.nx{background:var(--lime);color:var(--green)}
+    .gs-nav button{flex:1;white-space:nowrap;font-family:var(--ui);font-weight:800;font-size:13.5px;padding:12px;border:0;cursor:pointer;background:rgba(242,237,227,.12);color:var(--cream)}
+    .gs-nav button.pv{flex:0 0 auto;padding:12px 16px}.gs-nav button.nx{flex:1;background:var(--lime);color:var(--green)}
   }
   section{scroll-margin-top:72px}
   .personas.p4{grid-template-columns:repeat(4,1fr)}
@@ -2201,7 +2201,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     const center=b=>{const l=b.parentElement;if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
     const stage=document.querySelector(".gs-stage");
     tabs.forEach((b,i)=>{const p=document.getElementById(b.getAttribute("aria-controls")),pv=tabs.at(i-1),nx=tabs[(i+1)%tabs.length],nm=t=>t.querySelector("span").lastChild.textContent.trim();
-      const nav=document.createElement("div");nav.className="gs-nav";nav.innerHTML='<button type="button" class="pv">‹ '+nm(pv)+'</button><button type="button" class="nx">'+nm(nx)+' ›</button>';
+      const nav=document.createElement("div");nav.className="gs-nav";nav.innerHTML='<button type="button" class="pv">‹ Trước</button><button type="button" class="nx">'+nm(nx)+' ›</button>';
       nav.children[0].onclick=()=>go(pv);nav.children[1].onclick=()=>go(nx);p.querySelector(".gs-info").appendChild(nav)});
     function go(t){pick(t);center(t);const y=stage.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:"smooth"})}
     tabs.forEach((b,i)=>{b.addEventListener('click',()=>{pick(b);center(b);if(innerWidth<=700){const y=stage.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:"smooth"})}});b.addEventListener('keydown',e=>{const k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();const n=tabs.at((i+k)%tabs.length);n.focus();pick(n)}})});
