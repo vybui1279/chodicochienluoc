@@ -1239,6 +1239,23 @@
     .bn-more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;background:var(--lime);color:var(--green);border:0;font:800 16px var(--ui);padding:16px;cursor:pointer;box-shadow:4px 4px 0 #000}
     .bn-more small{font-family:'Press Start 2P',monospace;font-size:9px}
   }
+  /* Đặc quyền Coaching 1:1 */
+  .stage.vip{background:linear-gradient(90deg,#F5C85C,#FFE08A);color:#3a2a00;box-shadow:0 0 34px rgba(245,200,92,.55)}
+  .step.vip.lit .dot{background:#F5C85C!important;color:#3a2a00!important;border-color:var(--cream);box-shadow:0 0 0 10px rgba(245,200,92,.18),0 0 40px rgba(245,200,92,.55)!important}.step.vip .dot{color:rgba(245,200,92,.7)!important;border-color:rgba(245,200,92,.35)}
+  .step.vip .kind{color:#F5C85C}
+  .vip-tag{display:inline-block;margin-top:14px;background:#F5C85C;color:#3a2a00;font:800 12px var(--ui);letter-spacing:.1em;padding:7px 12px;text-transform:uppercase}
+  .coach{background:#0b3b33;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:2px solid rgba(245,200,92,.5);font-family:var(--ui)}
+  .coach-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#06302A;font-size:11px;color:#cfd8cf;letter-spacing:.06em}
+  .coach-top b{color:#F5C85C;font-family:'Press Start 2P',monospace;font-size:9px}
+  .coach-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+  .coach-p{border-radius:12px;height:96px;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .coach-p.g{background:linear-gradient(135deg,#F5C85C,#FFE08A);color:#3a2a00}.coach-p.y{background:linear-gradient(135deg,var(--lime),var(--lime-2));color:var(--green)}
+  .coach-list{grid-column:1/-1;background:var(--cream);color:var(--green);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9}
+  .coach-list s{opacity:.5}.coach-list i{font-style:normal;color:#5F7A12;font-weight:800}
+  .rc-list li.rc-vip{color:#8a6400}.rc-list li.rc-vip em{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.06em;align-self:center;background:#F5C85C;color:#3a2a00;padding:6px 7px}
+  .sc-row.vip .sc-k{background:#F5C85C;color:#3a2a00}
+  .vip-note{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;background:rgba(245,200,92,.12);border:1.5px solid rgba(245,200,92,.6);border-radius:14px;padding:12px 14px;font:600 14px/1.5 var(--ui);color:var(--cream)}
+  .vip-note b{color:#F5C85C}.vip-note .st{font-size:20px;line-height:1}
 </style>
 <script>document.documentElement.classList.add('js');
 // Tải lại trang luôn quay về đầu (phần hero), trừ khi link có #mục cụ thể
@@ -1594,6 +1611,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <div class="sc-row"><span class="sc-k">Pre-work</span><span class="sc-v"><span data-edit="sch_prework">18/12 – 20/12/2026</span></span><span class="sc-n">Tự làm ở nhà</span></div>
           <div class="sc-row live"><span class="sc-k">Online 1</span><span class="sc-v"><span data-edit="sch_live1">Thứ Hai, 21/12/2026 · 20:00 – 22:30</span></span><span class="sc-n">Google Meet · có record</span></div>
           <div class="sc-row"><span class="sc-k">Video</span><span class="sc-v"><span data-edit="sch_video">22/12 – 25/12/2026</span></span><span class="sc-n">Học theo tốc độ của bạn</span></div>
+          <div class="sc-row vip"><span class="sc-k">★ 1:1</span><span class="sc-v"><span data-edit="sch_coach">23/12 – 25/12/2026 · hẹn giờ riêng</span></span><span class="sc-n">45 phút · 10 người đầu tiên</span></div>
           <div class="sc-row live"><span class="sc-k">Online 2</span><span class="sc-v"><span data-edit="sch_live2">Thứ Bảy, 26/12/2026 · 20:00 – 22:30</span></span><span class="sc-n">Google Meet · có record</span></div>
         </div>
         <div class="sc-foot">Hạn đăng ký: <b><span data-edit="sch_deadline">Thứ Năm, 17/12/2026</span></b> · Lỡ buổi live vẫn xem lại được bản record</div>
@@ -1621,6 +1639,13 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <div class="txt"><span class="kind">• Video hướng dẫn · Ngày 4–7</span><h3>Thư Viện Video Làm Quà Cùng AI</h3>
           <p>5 module ngắn, từ <strong>làm quen công cụ AI</strong> đến <strong>đưa quà lên mạng & thu thông tin khách</strong> – học theo tốc độ của bạn, xem lại bất cứ lúc nào.</p><span class="out">▶ Đầu ra: quà hoàn thiện, đẹp “có GU”, đã thu được email khách</span>
         </div>
+      </div>
+
+      <div class="stage vip rv">★ Đặc quyền</div>
+      <div class="step vip rv">
+        <div class="vis"><div class="coach"><div class="coach-top"><span>● Google Meet · 1:1 · 45:00</span><b>SLOT TOP 10</b></div><div class="coach-body"><div class="coach-p g">Giảng viên</div><div class="coach-p y">Bạn</div><div class="coach-list"><i>✓</i> Ý tưởng quà có đúng “nỗi đau” của khách?<br><i>✓</i> Món quà đã đủ “hay” và “có GU” chưa?<br><i>✓</i> Đường dẫn khách sang bước tiếp theo<br><s>Loay hoay một mình</s></div></div></div></div>
+        <div class="dot">★</div>
+        <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Sửa Bài Riêng</h3><p>Ngồi riêng với giảng viên 45 phút để <strong>audit ý tưởng quà</strong>, <strong>soát lại món quà bạn đang làm</strong> và gỡ đúng chỗ bạn đang kẹt – để bước vào Online 2 với một món quà đã chỉnh chu.</p><span class="out">▶ Đầu ra: danh sách sửa ưu tiên dành riêng cho món quà của bạn</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span></div>
       </div>
 
       <div class="stage live rv">Online 2</div>
@@ -1718,6 +1743,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <li><span>Buổi Khai Mở Món Quà Đầu Tiên<small>Online 1 · Google Meet, có record</small></span><em>1.200.000đ</em></li>
           <li><span>Thư Viện Video Làm Quà Cùng AI<small>5 module, xem lại bất cứ lúc nào</small></span><em>1.500.000đ</em></li>
           <li><span>Kho Prompt Làm Quà<small>Dùng ngay cho từng loại quà</small></span><em>690.000đ</em></li>
+          <li class="rc-vip"><span>★ Coaching 1:1 Sửa Bài Riêng<small>45 phút · đặc quyền 10 người đăng ký đầu tiên</small></span><em>TOP 10</em></li>
           <li><span>Hot-seat Audit & Ra Mắt<small>Online 2 · Google Meet, có record</small></span><em>1.200.000đ</em></li>
           <li><span>Group Zalo đồng hành<small><span data-edit="journey_days">7–9 ngày</span>, hỗ trợ mỗi ngày</small></span><em>590.000đ</em></li>
           <li class="rc-sec">QUÀ TẶNG KÈM</li>
@@ -1799,6 +1825,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <div class="pk">
           <label class="pko"><input type="radio" name="goi" value="Cho Đi Có Chiến Lược" data-edit-value="course_name" checked><span class="pkc"><i class="ck"></i><b data-edit="course_name">Cho Đi Có Chiến Lược</b><small class="eb-only">Giá gốc: <s><span data-edit="price_std">2.860.000</span>đ</s></small><small class="eb" data-std="Học phí:">Early Bird:</small><strong class="eb-only"><span data-edit="price_eb">2.460.000</span>đ</strong><strong class="std-only"><span data-edit="price_std">2.860.000</span>đ</strong></span></label>
         </div>
+        <div class="vip-note"><span class="st">★</span><span><b>Đặc quyền 10 người đầu tiên:</b> tặng thêm 1 buổi <b>Coaching 1:1 sửa bài riêng</b> 45 phút cùng giảng viên. Tính theo thứ tự thanh toán thành công.</span></div>
         <label class="rl" for="rn">Họ và tên</label>
         <input id="rn" required name="name" placeholder="Nguyễn Văn A">
         <label class="rl" for="rp">Số điện thoại (Zalo)</label>
@@ -1915,6 +1942,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     </div>
     <div class="faq">
       <details open><summary>Tôi hoàn toàn không biết code, có theo được không?</summary><p>Hoàn toàn được. Khóa học dành cho người chưa từng viết code. Bạn chỉ cần mô tả bằng tiếng Việt, AI sẽ viết code cho bạn.</p></details>
+      <details><summary>Buổi Coaching 1:1 dành cho ai, đăng ký thế nào?</summary><p>Đây là đặc quyền dành cho <strong>10 người đầu tiên thanh toán thành công</strong>. Bạn không cần đăng ký thêm: nếu nằm trong 10 suất này, giảng viên sẽ nhắn hẹn lịch qua Zalo sau buổi Online 1. Buổi 1:1 kéo dài 45 phút qua Google Meet, diễn ra giữa Online 1 và Online 2, để audit ý tưởng và sửa món quà bạn đang làm.</p></details>
       <details><summary>Lỡ buổi live thì sao?</summary><p>Cả 2 buổi Google Meet đều được record. Bạn có thể xem lại cùng với thư viện video hướng dẫn bất cứ lúc nào.</p></details>
       <details><summary>Mỗi ngày cần dành bao nhiêu thời gian?</summary><p>Khoảng 1–2 giờ mỗi ngày trong 7–9 ngày. Video chia thành từng bài ngắn nên bạn học xen kẽ công việc được, và mọi buổi live đều có record.</p></details>
       <details><summary>Tôi cần chuẩn bị gì?</summary><p>Một chiếc laptop có internet và một ý tưởng (hoặc chủ đề chuyên môn) bạn muốn biến thành quà tặng. Công cụ trong khóa đều có bản miễn phí để bắt đầu.</p></details>
@@ -2173,7 +2201,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     // Tổng giá trị = cộng các dòng trong hóa đơn
     function calcTotal(){
       const el=document.getElementById('rcTotal');if(!el)return;
-      const sum=[...document.querySelectorAll('.rc-list li:not(.rc-free) em')].reduce((s,e)=>s+(parseInt(e.textContent.replace(/\D/g,''))||0),0);
+      const sum=[...document.querySelectorAll('.rc-list li:not(.rc-free):not(.rc-vip) em')].reduce((s,e)=>s+(parseInt(e.textContent.replace(/\D/g,''))||0),0);
       el.textContent=sum.toLocaleString('vi-VN').replace(/,/g,'.')+'đ';
     }
     calcTotal();
