@@ -1275,6 +1275,12 @@
   .coach-p{border-radius:12px;height:96px;display:grid;place-items:center;font-size:12px;font-weight:700}
   .coach-p.g{background:linear-gradient(135deg,#F5C85C,#FFE08A);color:#3a2a00}.coach-p.y{background:linear-gradient(135deg,var(--lime),var(--lime-2));color:var(--green)}
   .coach-list{grid-column:1/-1;background:var(--cream);color:var(--green);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9}
+  .coach-p{flex-direction:column;gap:6px;display:flex;align-items:center;justify-content:center}.coach-p em{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.6)}
+  .coach-list.cr{line-height:1.4;padding:12px 14px}.cr-h{font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.6;margin-bottom:8px}
+  .cr-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(2,56,48,.15);font-weight:700;font-size:12.5px}
+  .cr-r u{text-decoration:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#F5C85C;color:#3a2a00;white-space:nowrap}.cr-r u.ok{background:var(--lime);color:var(--green)}
+  .cr-g{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .cr-f{margin-top:9px;font-size:12px;font-weight:800;color:#5F7A12}
   .coach-list s{opacity:.5}.coach-list i{font-style:normal;color:#5F7A12;font-weight:800}
   .rc-list li.rc-vip{color:#8a6400}.rc-list li.rc-vip em{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.06em;align-self:center;background:#F5C85C;color:#3a2a00;padding:6px 7px}
   .sc-row.vip .sc-k{background:#F5C85C;color:#3a2a00}
@@ -1672,7 +1678,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
 
       <div class="stage vip rv">★ Đặc quyền</div>
       <div class="step vip rv">
-        <div class="vis"><div class="coach"><div class="coach-top"><span>● Google Meet · 1:1 · 45:00</span><b>SLOT TOP 10</b></div><div class="coach-body"><div class="coach-p g">Giảng viên</div><div class="coach-p y">Bạn</div><div class="coach-list"><i>✓</i> Ý tưởng quà có đúng “nỗi đau” của khách?<br><i>✓</i> Món quà đã đủ “hay” và “có GU” chưa?<br><i>✓</i> Đường dẫn khách sang bước tiếp theo<br><s>Loay hoay một mình</s></div></div></div></div>
+        <div class="vis"><div class="coach"><div class="coach-top"><span>● Google Meet · 1:1 · 45:00</span><b>SLOT TOP 10</b></div><div class="coach-body"><div class="coach-p g"><em>CG</em>Chuyên gia</div><div class="coach-p y"><em>B</em>Bạn</div><div class="coach-list cr"><div class="cr-h">RÀ SOÁT CÙNG CHUYÊN GIA</div><div class="cr-r"><span>Ý tưởng</span><u class="ok">Đúng nhu cầu ✓</u></div><div class="cr-r"><span>Nhận diện</span><u class="ok">Đồng bộ ✓</u></div><div class="cr-r"><span>3 món quà</span><span class="cr-g"><u>#1 ✎</u><u>#2 ✎</u><u>#3 ✎</u></span></div><div class="cr-f">✎ Hướng sửa chi tiết cho từng món quà</div></div></div></div></div>
         <div class="dot">★</div>
         <div class="txt"><span class="kind">• 1:1 · Google Meet 45 phút · Ngày 5–7</span><h3>Coaching 1:1 – Góc Nhìn Từ Chuyên Gia</h3><p>Một buổi 45 phút chỉ dành cho bạn: giảng viên cùng bạn <strong>rà lại ý tưởng, nhận diện và từng món quà</strong>, gỡ đúng chỗ bạn đang kẹt.</p><span class="out">▶ Đầu ra: nhận xét chi tiết + hướng sửa cho từng món quà</span><br><span class="vip-tag">★ Chỉ dành cho 10 người đăng ký đầu tiên</span><span class="cc" data-cc><span class="cc-bar" aria-hidden="true"></span><span class="cc-t"></span></span></div>
       </div>
