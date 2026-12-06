@@ -941,6 +941,16 @@
   .ln-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
   .ln-tl div{background:#f7f4ec;padding:10px 8px;text-align:center;border-top:4px solid var(--cream-2)}.ln-tl div.on{border-top-color:var(--lime)}
   .ln-tl i{display:block;font-style:normal;font-family:"Press Start 2P",monospace;font-size:9px;opacity:.5;margin-bottom:6px}.ln-tl b{display:block;font-size:14px;line-height:1.25;margin-bottom:3px}.ln-tl span{display:block;font-size:11px;line-height:1.3;opacity:.7}
+  .ow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+  .ow{position:relative;background:#fff;padding:26px 22px 24px;box-shadow:0 -3px 0 0 var(--green),0 3px 0 0 var(--green),-3px 0 0 0 var(--green),3px 0 0 0 var(--green),8px 8px 0 0 var(--lime);transition:transform .2s}
+  .ow:hover{transform:translateY(-6px)}
+  .ow-n{position:absolute;top:-11px;left:16px;background:var(--green);color:var(--lime);font-family:"Press Start 2P",monospace;font-size:8px;padding:6px 8px}
+  .ow i{display:block;width:44px;line-height:0;margin:6px 0 14px}.ow i svg{width:100%;display:block}
+  .ow h3{font-size:21px;line-height:1.25;color:var(--green);margin-bottom:8px}
+  .ow p{font-family:var(--ui);font-size:14px;line-height:1.6;color:var(--green);opacity:.8}
+  .ow-end{text-align:center;margin:44px auto 0;max-width:640px;font-size:19px;line-height:1.55;color:var(--green)}.ow-end strong{background:var(--lime);padding:0 4px}
+  @media (max-width:1000px){.ow-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.ow-grid{grid-template-columns:1fr;gap:22px;margin-top:36px}.ow{padding:22px 16px 18px;display:grid;grid-template-columns:36px 1fr;gap:0 14px;align-items:start}.ow i{width:36px;margin:4px 0 0;grid-row:span 2}.ow h3{font-size:19px;margin-bottom:6px}.ow p{font-size:13.5px}.ow-end{font-size:17px;margin-top:32px}}
   section{scroll-margin-top:72px}
   .personas.p4{grid-template-columns:repeat(4,1fr)}
   .personas.p4 .pz:last-child{grid-column:auto}
@@ -1702,6 +1712,20 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <div><b>Đồng hành đến khi bạn có 1 bộ quà hoàn thiện</b><span><strong>Group Zalo riêng</strong> của khóa học – nơi bạn hỏi bất cứ lúc nào, nhận góp ý mỗi ngày và cùng cả lớp giữ nhịp.</span></div>
     </div>
     <div class="mid-cta rv "><p data-std="Lộ trình đã rõ, việc còn lại là &lt;strong&gt;bắt đầu&lt;/strong&gt;. Giữ suất để vào lớp gần nhất.">Lộ trình đã rõ, việc còn lại là <strong>bắt đầu</strong>. Giữ suất trước khi hết ưu đãi Early Bird.</p><div class="mc-btns"><a href="#dangky" class="btn mc-go" data-std="▶ Giữ suất ngay">▶ Giữ suất Early Bird</a><a href="#hocphi" class="mc-link">Xem học phí ↓</a></div><span class="mc-cd" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<!-- OWN: HỌC XONG SỞ HỮU GÌ -->
+<section class="light own" id="sohuu">
+  <div class="wrap">
+    <div class="center rv"><span class="tag">Phần thưởng cuối hành trình</span><h2>Học xong, bạn <em>sở hữu</em> những gì?</h2></div>
+    <div class="ow-grid">
+<div class="ow rv"><span class="ow-n">ITEM 01</span><i data-sprite="gift" aria-hidden="true"></i><h3>Bộ 3 món quà hoàn thiện</h3><p>Đã public, mang đúng dấu ấn thương hiệu, chạm trúng nhu cầu khách hàng – tài sản dùng được ngay sau khóa học.</p></div>
+<div class="ow rv"><span class="ow-n">ITEM 02</span><i data-sprite="laptop" aria-hidden="true"></i><h3>Kỹ năng làm quà cùng AI</h3><p>Tự tay làm thêm quà mới bất cứ lúc nào – không cần biết code, không phải chờ ai làm giúp.</p></div>
+<div class="ow rv"><span class="ow-n">ITEM 03</span><i data-sprite="star" aria-hidden="true"></i><h3>Bộ nhận diện thương hiệu rõ ràng</h3><p>Logo, bảng màu, phong cách nhất quán – mọi món quà về sau đều mang đúng chất của bạn.</p></div>
+<div class="ow rv"><span class="ow-n">ITEM 04</span><i data-sprite="mega" aria-hidden="true"></i><h3>Kế hoạch ra mắt bộ quà</h3><p>Biết cách đưa quà đến đúng khách hàng tiềm năng – không phải làm xong rồi để đó.</p></div>
+    </div>
+    <p class="ow-end rv">Không chỉ là một khóa học – bạn ra lớp với <strong>tài sản và kỹ năng dùng được mãi mãi</strong>.</p>
   </div>
 </section>
 
