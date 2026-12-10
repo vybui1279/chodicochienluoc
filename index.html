@@ -79,6 +79,16 @@
   .hero h1 .hl{background:var(--lime);color:var(--green);padding:0 14px;border-radius:14px;display:inline-block;transform:rotate(-2deg);font-style:normal}
   .hero p{font-size:22px;opacity:.88;margin-bottom:34px;max-width:580px}
   .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .mix{margin-top:30px;max-width:620px}
+  .mix-k{font-family:var(--ui);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .mix-row{display:flex;align-items:stretch;gap:8px}
+  .mix-i{flex:1;display:flex;flex-direction:column;gap:3px;background:rgba(242,237,227,.08);border:1.5px solid rgba(200,222,49,.45);border-radius:14px;padding:12px 14px;font-family:var(--ui)}
+  .mix-i .pxi{margin-bottom:4px}
+  .mix-i b{font-size:16px;font-weight:800;color:var(--cream)}
+  .mix-i small{font-size:12px;color:rgba(242,237,227,.7);line-height:1.35}
+  .mix-p{align-self:center;font-family:var(--ui);font-weight:800;font-size:20px;color:var(--lime)}
+  .mix+.facts{margin-top:14px}
+  @media(max-width:560px){.mix-row{gap:5px}.mix-i{padding:10px 9px;border-radius:12px}.mix-i b{font-size:14px}.mix-i small{font-size:11px}.mix-p{font-size:15px}}
   .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;font-family:var(--ui);font-size:14px;font-weight:600}
   .facts span{background:rgba(242,237,227,.08);border:1px solid rgba(242,237,227,.15);padding:8px 14px;border-radius:999px}
 
@@ -1346,7 +1356,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <a href="#vande" class="btn">▶ Bắt đầu khám phá ↓</a>
         <a href="#vande" class="btn ghost">Bạn có đang như vậy?</a>
       </div>
-      <div class="facts"><span><i class="pxi" data-sprite="laptop" aria-hidden="true"></i> Online + Offline</span><span><i class="pxi" data-sprite="video" aria-hidden="true"></i> 1 buổi Offline tại Q.2</span><span><i class="pxi" data-sprite="play" aria-hidden="true"></i> Video xem lại trọn đời</span><span><i class="pxi" data-sprite="gift" aria-hidden="true"></i> Ra lớp với 1 bộ quà đã public</span><span><i class="pxi" data-sprite="clock" aria-hidden="true"></i> Khai giảng <span data-edit="sch_open">Thứ Sáu, 18/12/2026</span></span></div>
+      <div class="mix"><div class="mix-k">Học kết hợp 3 hình thức</div><div class="mix-row"><div class="mix-i"><i class="pxi" data-sprite="laptop" aria-hidden="true"></i><b>Online</b><small>Google Meet · có record</small></div><span class="mix-p">+</span><div class="mix-i"><i class="pxi" data-sprite="person" aria-hidden="true"></i><b>Offline</b><small>Quận 2, TP. HCM</small></div><span class="mix-p">+</span><div class="mix-i"><i class="pxi" data-sprite="play" aria-hidden="true"></i><b>Video</b><small>5 module · xem trọn đời</small></div></div></div><div class="facts"><span><i class="pxi" data-sprite="gift" aria-hidden="true"></i> Ra lớp với 1 bộ quà đã public</span><span><i class="pxi" data-sprite="clock" aria-hidden="true"></i> Khai giảng <span data-edit="sch_open">Thứ Sáu, 18/12/2026</span></span></div>
     </div>
     <div class="stack rv">
       <i class="px px-g1" data-sprite="gift" data-pal="lime" aria-hidden="true"></i>
