@@ -1932,7 +1932,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <label class="rl" for="re">Email</label>
         <input id="re" required name="email" type="email" placeholder="ban@example.com">
         <label class="rl" for="rc">Nhập coupon (nếu có)</label>
-        <input id="rc" name="coupon" placeholder="Nhập mã ưu đãi...">
+        <input id="rc" name="coupon" placeholder="Nhập mã ưu đãi..." autocapitalize="characters" autocomplete="off">
         <button class="btn rg-btn" type="submit"><span class="ps">▶ PRESS START</span><span>Đăng Ký Ngay</span></button>
       </form>
       <div class="cf" id="cf" aria-live="polite">
@@ -1942,7 +1942,8 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <li><span>Họ và tên</span><b id="cfName"></b></li>
           <li class="imp"><span>Số điện thoại (Zalo)</span><b id="cfPhone"></b><small>Dùng để duyệt bạn vào nhóm Zalo lớp học</small></li>
           <li class="imp"><span>Email</span><b id="cfEmail"></b><small>Nơi nhận thông tin vào lớp – kiểm tra kỹ từng chữ</small></li>
-          <li id="cfCouponRow"><span>Coupon</span><b id="cfCoupon"></b></li>
+          <li id="cfCouponRow"><span>Mã giảm giá</span><b id="cfCoupon"></b></li>
+          <li class="imp" id="cfPriceRow"><span>Học phí</span><b id="cfPrice"></b></li>
         </ul>
         <div class="cf-b"><button type="button" class="cf-edit" id="cfEdit">◀ Sửa lại</button><button type="button" class="cf-ok" id="cfOk">Chính xác, tạo mã thanh toán ▶</button></div>
       </div>
@@ -2326,13 +2327,25 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
   (()=>{
     const $=id=>document.getElementById(id),form=$('f'),cf=$('cf'),pay=$('pay'),money=n=>Number(n).toLocaleString('vi-VN')+'đ';
     // Bước 1: bấm Đăng ký -> hiện bảng xác nhận
-    form.addEventListener('submit',e=>{
+    const ebOn=()=>!document.documentElement.classList.contains('eb-over');
+    const basePrice=()=>{const el=document.querySelector(ebOn()?'.pk .eb-only [data-edit="price_eb"]':'.pk .std-only [data-edit="price_std"]');return el?el.textContent.trim()+'đ':''};
+    form.addEventListener('submit',async e=>{
       e.preventDefault();
       const fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
       const ph=v('phone').replace(/[^0-9+]/g,'');
       if(!/^(\+?84|0)\d{8,10}$/.test(ph)){alert('Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé (ví dụ 0901234567).');$('rp').focus();return}
       $('cfGoi').textContent=v('goi');$('cfMode').textContent=v('hinhthuc');$('cfName').textContent=v('name');$('cfPhone').textContent=ph;$('cfEmail').textContent=v('email');
-      $('cfCoupon').textContent=v('coupon');$('cfCouponRow').hidden=!v('coupon');
+      const code=v('coupon').toUpperCase();
+      $('cfCouponRow').hidden=!code;$('cfPrice').textContent=basePrice();
+      if(code){
+        const sb=form.querySelector('.rg-btn'),sbo=sb.innerHTML;sb.disabled=true;sb.innerHTML='<span>Đang kiểm tra mã…</span>';
+        let d=null;try{d=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({action:'coupon',code})}).then(r=>r.json())}catch(_){}
+        sb.disabled=false;sb.innerHTML=sbo;
+        if(!d){alert('Chưa kiểm tra được mã, bạn kiểm tra kết nối mạng và thử lại nhé.');return}
+        if(!d.ok){alert('Mã "'+code+'" không hợp lệ. Bạn kiểm tra lại, hoặc xóa mã để đăng ký với giá hiện tại nhé.');$('rc').focus();return}
+        $('rc').value=d.code;$('cfCoupon').textContent=d.code+' · '+d.label;
+        $('cfPrice').innerHTML='<s style="opacity:.55;font-weight:400">'+basePrice()+'</s> '+money(d.amount);
+      }
       form.style.display='none';cf.classList.add('on');cf.scrollIntoView({behavior:'smooth',block:'start'});
     });
     $('cfEdit').onclick=()=>{cf.classList.remove('on');form.style.display='';$('rn').focus()};
