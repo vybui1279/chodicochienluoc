@@ -476,6 +476,8 @@
   .pk{display:grid;grid-template-columns:1fr;gap:14px}
   .pk2{grid-template-columns:1fr 1fr}.pk2 .pko{position:relative;display:block}.pk2 .pkc small{font-family:var(--ui)}.pk2 .pkc{padding:16px 16px 14px;border-radius:16px}.pk2 .pkc b{font-size:19px;margin-bottom:2px}.pk2 .pkc small{font-size:13px;line-height:1.4}
   @media(max-width:560px){.pk2{grid-template-columns:1fr;gap:10px}}
+  .pk-g{grid-template-columns:1fr 1fr}.pkc .sv{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--coral);opacity:1;margin-top:2px}
+  .g2{display:none;margin-top:6px;padding:4px 20px 20px;border:2px dashed rgba(200,222,49,.45);border-radius:20px}.g2.on{display:block}.g2 .g2-h{font-family:var(--ui);font-size:14px;opacity:.8;margin:16px 0 0}
   .pko input{position:absolute;opacity:0;pointer-events:none}
   .pkc{position:relative;display:flex;flex-direction:column;gap:4px;height:100%;padding:22px 22px 20px;border-radius:20px;border:2px solid rgba(242,237,227,.2);background:rgba(242,237,227,.05);cursor:pointer;transition:.25s}
   .pkc:hover{border-color:rgba(200,222,49,.6)}
@@ -1919,8 +1921,9 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       <p class="rg-sub">Khai giảng <span data-edit="sch_open">Thứ Sáu, 08/01/2027</span> · Hạn đăng ký <span data-edit="sch_deadline">Thứ Năm, 07/01/2027</span></p>
       <form id="f">
         <label class="rl">Gói học của bạn</label>
-        <div class="pk">
+        <div class="pk pk-g">
           <label class="pko"><input type="radio" name="goi" value="Cho Đi Có Chiến Lược" data-edit-value="course_name" checked><span class="pkc"><i class="ck"></i><b data-edit="course_name">Cho Đi Có Chiến Lược</b><small class="eb-only">Giá gốc: <s><span data-edit="price_std">2.860.000</span>đ</s></small><small class="eb" data-std="Học phí:">Early Bird:</small><strong class="eb-only"><span data-edit="price_eb">2.460.000</span>đ</strong><strong class="std-only"><span data-edit="price_std">2.860.000</span>đ</strong></span></label>
+          <label class="pko"><input type="radio" name="goi" value="Gói nhóm 2 người"><span class="pkc"><i class="ck"></i><b>Gói nhóm 2 người</b><small class="eb-only">Giá gốc: <s>4.920.000đ</s></small><small class="std-only">Giá gốc: <s>5.720.000đ</s></small><small class="eb" data-std="Học phí:">Early Bird:</small><strong class="eb-only">4.500.000đ</strong><strong class="std-only">5.200.000đ</strong><small class="sv"><span class="eb-only">Tiết kiệm 420.000đ</span><span class="std-only">Tiết kiệm 520.000đ</span></small></span></label>
         </div>
         <label class="rl">Hình thức học</label>
         <div class="pk pk2"><label class="pko"><input type="radio" name="hinhthuc" value="Full Online" required><span class="pkc"><i class="ck"></i><b>Full Online</b><small>Cả 2 buổi qua Google Meet · có record</small></span></label><label class="pko"><input type="radio" name="hinhthuc" value="Online + Offline (Quận 2, TP. HCM)" required><span class="pkc"><i class="ck"></i><b>Online + Offline</b><small>Buổi 1 online · Buổi 2 học trực tiếp tại Quận 2, TP. HCM</small></span></label></div>
@@ -1931,8 +1934,17 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
         <input id="rp" required name="phone" type="tel" placeholder="0901 234 567">
         <label class="rl" for="re">Email</label>
         <input id="re" required name="email" type="email" placeholder="ban@example.com">
-        <label class="rl" for="rc">Nhập coupon (nếu có)</label>
-        <input id="rc" name="coupon" placeholder="Nhập mã ưu đãi..." autocapitalize="characters" autocomplete="off">
+        <div class="g2" id="g2">
+          <p class="g2-h">Thông tin người học thứ 2</p>
+          <label class="rl" for="rn2">Họ và tên người 2</label>
+          <input id="rn2" name="name2" placeholder="Trần Thị B">
+          <label class="rl" for="rp2">Số điện thoại (Zalo) người 2</label>
+          <input id="rp2" name="phone2" type="tel" placeholder="0901 234 567">
+          <label class="rl" for="re2">Email người 2</label>
+          <input id="re2" name="email2" type="email" placeholder="ban2@example.com">
+        </div>
+        <div id="cpWrap"><label class="rl" for="rc">Nhập coupon (nếu có)</label>
+        <input id="rc" name="coupon" placeholder="Nhập mã ưu đãi..." autocapitalize="characters" autocomplete="off"></div>
         <button class="btn rg-btn" type="submit"><span class="ps">▶ PRESS START</span><span>Đăng Ký Ngay</span></button>
       </form>
       <div class="cf" id="cf" aria-live="polite">
@@ -1942,6 +1954,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
           <li><span>Họ và tên</span><b id="cfName"></b></li>
           <li class="imp"><span>Số điện thoại (Zalo)</span><b id="cfPhone"></b><small>Dùng để duyệt bạn vào nhóm Zalo lớp học</small></li>
           <li class="imp"><span>Email</span><b id="cfEmail"></b><small>Nơi nhận thông tin vào lớp – kiểm tra kỹ từng chữ</small></li>
+          <li class="imp" id="cfP2Row" hidden><span>Người học thứ 2</span><b id="cfP2"></b><small>Cả 2 người đều nhận thông tin vào lớp qua email</small></li>
           <li id="cfCouponRow"><span>Mã giảm giá</span><b id="cfCoupon"></b></li>
           <li class="imp" id="cfPriceRow"><span>Học phí</span><b id="cfPrice"></b></li>
         </ul>
@@ -2328,12 +2341,19 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     const $=id=>document.getElementById(id),form=$('f'),cf=$('cf'),pay=$('pay'),money=n=>Number(n).toLocaleString('vi-VN')+'đ';
     // Bước 1: bấm Đăng ký -> hiện bảng xác nhận
     const ebOn=()=>!document.documentElement.classList.contains('eb-over');
-    const basePrice=()=>{const el=document.querySelector(ebOn()?'.pk .eb-only [data-edit="price_eb"]':'.pk .std-only [data-edit="price_std"]');return el?el.textContent.trim()+'đ':''};
+    const isGrp=()=>(form.querySelector('input[name=goi]:checked')||{}).value==='Gói nhóm 2 người';
+    const basePrice=()=>{const lb=form.querySelector('input[name=goi]:checked').closest('.pko');const el=lb.querySelector(ebOn()?'strong.eb-only':'strong.std-only');return el?el.textContent.trim().replace(/đ?$/,'đ'):''};
+    const syncGrp=()=>{const g=isGrp();$('g2').classList.toggle('on',g);['rn2','rp2','re2'].forEach(id=>$(id).required=g);$('cpWrap').hidden=g;if(g)$('rc').value=''};
+    form.querySelectorAll('input[name=goi]').forEach(x=>x.addEventListener('change',syncGrp));syncGrp();
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       const fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
       const ph=v('phone').replace(/[^0-9+]/g,'');
       if(!/^(\+?84|0)\d{8,10}$/.test(ph)){alert('Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé (ví dụ 0901234567).');$('rp').focus();return}
+      const ph2=v('phone2').replace(/[^0-9+]/g,'');
+      if(isGrp()){if(!/^(\+?84|0)\d{8,10}$/.test(ph2)){alert('Số điện thoại người thứ 2 chưa đúng, bạn kiểm tra lại giúp mình nhé.');$('rp2').focus();return}
+        if(ph2===ph||v('email2').toLowerCase()===v('email').toLowerCase()){alert('Thông tin người thứ 2 đang trùng với người thứ 1. Mỗi người cần số điện thoại và email riêng nhé.');$('rp2').focus();return}}
+      $('cfP2Row').hidden=!isGrp();$('cfP2').innerHTML=isGrp()?[v('name2'),ph2,v('email2')].map(s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])).join('<br>'):'';
       $('cfGoi').textContent=v('goi');$('cfMode').textContent=v('hinhthuc');$('cfName').textContent=v('name');$('cfPhone').textContent=ph;$('cfEmail').textContent=v('email');
       const code=v('coupon').toUpperCase();
       $('cfCouponRow').hidden=!code;$('cfPrice').textContent=basePrice();
@@ -2350,10 +2370,11 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     });
     $('cfEdit').onclick=()=>{cf.classList.remove('on');form.style.display='';$('rn').focus()};
     // Bước 2: xác nhận -> tạo đơn -> hiện QR
+    const v2=k=>String(new FormData(form).get(k)||'').trim();
     $('cfOk').onclick=async()=>{
       const btn=$('cfOk'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo mã thanh toán…';
       try{
-        const fd=new URLSearchParams(new FormData(form));fd.set('action','register');fd.set('phone',$('cfPhone').textContent);
+        const fd=new URLSearchParams(new FormData(form));fd.set('action','register');fd.set('phone',$('cfPhone').textContent);if(isGrp())fd.set('phone2',v2('phone2').replace(/[^0-9+]/g,''));else['name2','phone2','email2'].forEach(k=>fd.delete(k));
         const d=await fetch(SHEET_URL,{method:'POST',body:fd}).then(r=>r.json());
         if(!d||!d.ok||!d.order)throw new Error('no order');
         $('payQr').src=d.qr;$('payBank').textContent=d.bank;$('payAcc').textContent=d.acc;$('payName').textContent=d.accName;
