@@ -2343,7 +2343,7 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
     const ebOn=()=>!document.documentElement.classList.contains('eb-over');
     const isGrp=()=>(form.querySelector('input[name=goi]:checked')||{}).value==='Gói nhóm 2 người';
     const basePrice=()=>{const lb=form.querySelector('input[name=goi]:checked').closest('.pko');const el=lb.querySelector(ebOn()?'strong.eb-only':'strong.std-only');return el?el.textContent.trim().replace(/đ?$/,'đ'):''};
-    const syncGrp=()=>{const g=isGrp();$('g2').classList.toggle('on',g);['rn2','rp2','re2'].forEach(id=>$(id).required=g);$('cpWrap').hidden=g;if(g)$('rc').value=''};
+    const syncGrp=()=>{const g=isGrp();$('g2').classList.toggle('on',g);['rn2','rp2','re2'].forEach(id=>$(id).required=g);0};
     form.querySelectorAll('input[name=goi]').forEach(x=>x.addEventListener('change',syncGrp));syncGrp();
     form.addEventListener('submit',async e=>{
       e.preventDefault();
@@ -2359,9 +2359,10 @@ addEventListener('load',()=>{if(!location.hash){const h=document.documentElement
       $('cfCouponRow').hidden=!code;$('cfPrice').textContent=basePrice();
       if(code){
         const sb=form.querySelector('.rg-btn'),sbo=sb.innerHTML;sb.disabled=true;sb.innerHTML='<span>Đang kiểm tra mã…</span>';
-        let d=null;try{d=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({action:'coupon',code})}).then(r=>r.json())}catch(_){}
+        let d=null;try{d=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({action:'coupon',code,goi:v('goi')})}).then(r=>r.json())}catch(_){}
         sb.disabled=false;sb.innerHTML=sbo;
         if(!d){alert('Chưa kiểm tra được mã, bạn kiểm tra kết nối mạng và thử lại nhé.');return}
+        if(!d.ok&&d.reason==='single_only'){alert('Mã "'+code+'" chỉ dùng cho Gói Cá Nhân. Với Gói nhóm 2 người, bạn xóa mã để đăng ký giá nhóm nhé.');$('rc').focus();return}
         if(!d.ok){alert('Mã "'+code+'" không hợp lệ. Bạn kiểm tra lại, hoặc xóa mã để đăng ký với giá hiện tại nhé.');$('rc').focus();return}
         $('rc').value=d.code;$('cfCoupon').textContent=d.code+' · '+d.label;
         $('cfPrice').innerHTML='<s style="opacity:.55;font-weight:400">'+basePrice()+'</s> '+money(d.amount);
